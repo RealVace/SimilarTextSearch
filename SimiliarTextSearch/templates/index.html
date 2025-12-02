@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Similiar Text Search</title>
+    <style>
+        body { font-family: sans-serif; max-width: 800px; margin: 40px auto; padding: 20px; background-color: #f4f4f9; }
+        h1 { color: #333; text-align: center; }
+        .search-box { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        input[type="text"] { width: 70%; padding: 10px; font-size: 16px; border: 1px solid #ddd; border-radius: 4px; }
+        button { padding: 10px 20px; font-size: 16px; background-color: #28a745; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        button:hover { background-color: #218838; }
+        
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; background: white; }
+        th, td { padding: 12px; border-bottom: 1px solid #ddd; text-align: left; }
+        th { background-color: #007bff; color: white; }
+        tr:hover { background-color: #f1f1f1; }
+        .score { font-weight: bold; color: #007bff; }
+        .error { color: red; font-weight: bold; text-align: center; }
+    </style>
+</head>
+<body>
+
+    <h1>Similiar Text Search</h1>
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+    <div class="search-box">
+        <form method="POST" action="/">
+            <input type="text" name="query" placeholder="Input your text here" value="{{ query }}" required>
+            <button type="submit">Search</button>
+        </form>
+    </div>
+
+    {% if results %}
+        <h3>Results:</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Text</th>
+                    <th width="150">Similiarity (Cosine)</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in results %}
+                <tr>
+                    <td>{{ item.text }}</td>
+                    <td class="score">{{ item.score }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% elif query %}
+        <p style="text-align:center; margin-top:20px;">No results were found, try again.</p>
+    {% endif %}
+
+</body>
+</html>
